@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSC VLE विशेष लैपटॉप बिक्री</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f8f9fa;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .csc-header {
+            background-color: #0d6efd;
+            color: white;
+        }
+        .laptop-img {
+            max-height: 300px;
+            object-fit: contain;
+        }
+        .feature-list {
+            list-style-type: none;
+            padding: 0;
+        }
+        .feature-list li {
+            padding: 5px 0;
+        }
+        .feature-list li:before {
+            content: "✓ ";
+            color: #0d6efd;
+            font-weight: bold;
+        }
+        .login-btn {
+            background-color: #0d6efd;
+            border: none;
+        }
+        .payment-option {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .payment-option:hover {
+            background-color: #f0f7ff;
+            border-color: #0d6efd;
+        }
+        .payment-option.selected {
+            background-color: #e6f2ff;
+            border-color: #0d6efd;
+        }
+    </style>
+</head>
+<body>
+    <!-- हेडर सेक्शन -->
+    <header class="csc-header py-3">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-center">
+                <h1 class="h4">CSC VLE विशेष लैपटॉप बिक्री</h1>
+                <div id="userSection">
+                    <button class="btn btn-light btn-sm" onclick="login()">CSC Connect लॉगिन</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- मुख्य कंटेंट -->
+    <main class="container my-5">
+        <div class="row">
+            <!-- लैपटॉप विवरण -->
+            <div class="col-md-6">
+                <img src="https://via.placeholder.com/500x300?text=CSC+VLE+Special+Laptop" class="img-fluid laptop-img rounded mb-4" alt="CSC विशेष लैपटॉप">
+                <h2>CSC VLE विशेष लैपटॉप</h2>
+                <p class="text-muted">विशेष रूप से CSC VLE के लिए डिज़ाइन किया गया</p>
+                
+                <h4 class="mt-4">विशेषताएं:</h4>
+                <ul class="feature-list">
+                    <li>Intel Core i5 प्रोसेसर</li>
+                    <li>8GB RAM, 512GB SSD</li>
+                    <li>15.6 इंच HD डिस्प्ले</li>
+                    <li>Windows 11 प्रीइंस्टॉल्ड</li>
+                    <li>CSC विशेष सॉफ्टवेयर समर्थन</li>
+                    <li>2 वर्ष वारंटी</li>
+                </ul>
+                
+                <div class="mt-4">
+                    <h3 class="text-primary">₹45,999</h3>
+                    <p class="text-success">मुफ्त डिलीवरी</p>
+                </div>
+            </div>
+            
+            <!-- ऑर्डर फॉर्म -->
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="h5 mb-0">ऑर्डर फॉर्म</h3>
+                    </div>
+                    <div class="card-body">
+                        <div id="loginPrompt" class="alert alert-info">
+                            कृपया ऑर्डर जारी रखने के लिए CSC Connect से लॉगिन करें
+                        </div>
+                        
+                        <div id="userInfo" class="d-none">
+                            <div class="mb-3">
+                                <label class="form-label">नाम</label>
+                                <input type="text" class="form-control" id="userName" readonly>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">VLE ID</label>
+                                    <input type="text" class="form-control" id="vleId" readonly>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">फोन नंबर</label>
+                                    <input type="text" class="form-control" id="userPhone" readonly>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">ईमेल</label>
+                                <input type="email" class="form-control" id="userEmail" readonly>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">पूरा पता</label>
+                                <textarea class="form-control" id="userAddress" rows="3" readonly></textarea>
+                            </div>
+                        </div>
+                        
+                        <hr>
+                        
+                        <h5 class="mb-3">भुगतान विकल्प</h5>
+                        
+                        <div class="payment-option" onclick="selectPayment('upi')">
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="paymentMethod" id="upiOption">
+                                <label class="form-check-label fw-bold" for="upiOption">
+                                    UPI भुगतान
+                                </label>
+                            </div>
+                            <p class="mb-0 mt-2 small">Google Pay, PhonePe, Paytm या किसी अन्य UPI ऐप के माध्यम से भुगतान करें</p>
+                        </div>
+                        
+                        <div class="payment-option" onclick="selectPayment('cscWallet')">
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="paymentMethod" id="cscWalletOption">
+                                <label class="form-check-label fw-bold" for="cscWalletOption">
+                                    CSC वॉलेट
+                                </label>
+                            </div>
+                            <p class="mb-0 mt-2 small">अपने CSC वॉलेट बैलेंस का उपयोग करके भुगतान करें</p>
+                        </div>
+                        
+                        <div class="mt-4">
+                            <button id="payButton" class="btn btn-primary w-100 py-2" disabled onclick="processPayment()">
+                                भुगतान करें - ₹45,999
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- फुटर -->
+    <footer class="bg-dark text-white py-4 mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5>CSC VLE विशेष लैपटॉप बिक्री</h5>
+                    <p>Common Service Centers के लिए विशेष ऑफर</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <p>सहायता: support@csc.gov.in<br>हेल्पलाइन: 1800-121-3466</p>
+                </div>
+            </div>
+            <div class="text-center mt-3">
+                <p class="mb-0">© 2023 CSC स्पेशल लैपटॉप सर्विसेज। सभी अधिकार सुरक्षित।</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // उपयोगकर्ता डेटा (वास्तविक दुनिया में यह CSC Connect API से आएगा)
+        let userData = null;
+        
+        // लॉगिन फंक्शन
+        function login() {
+            // वास्तविक कार्यान्वयन में, यह CSC Connect के लॉगिन पेज पर रीडायरेक्ट करेगा
+            // डेमो के लिए, हम नमूना डेटा सेट कर रहे हैं
+            userData = {
+                name: "राजेश कुमार",
+                vleId: "VLE20234567",
+                phone: "9876543210",
+                email: "rajesh.kumar@csc.gov.in",
+                address: "सीएससी सेंटर, मुख्य बाजार, नई दिल्ली, दिल्ली - 110001"
+            };
+            
+            // UI अपडेट करें
+            document.getElementById('userName').value = userData.name;
+            document.getElementById('vleId').value = userData.vleId;
+            document.getElementById('userPhone').value = userData.phone;
+            document.getElementById('userEmail').value = userData.email;
+            document.getElementById('userAddress').value = userData.address;
+            
+            // यूजर सेक्शन अपडेट करें
+            document.getElementById('userSection').innerHTML = `
+                <span class="text-white me-2">नमस्ते, ${userData.name}</span>
+                <button class="btn btn-light btn-sm" onclick="logout()">लॉगआउट</button>
+            `;
+            
+            // लॉगिन प्रॉम्प्ट छुपाएं और यूजर इन्फो दिखाएं
+            document.getElementById('loginPrompt').classList.add('d-none');
+            document.getElementById('userInfo').classList.remove('d-none');
+        }
+        
+        // लॉगआउट फंक्शन
+        function logout() {
+            userData = null;
+            
+            // UI रीसेट करें
+            document.getElementById('userSection').innerHTML = `
+                <button class="btn btn-light btn-sm" onclick="login()">CSC Connect लॉगिन</button>
+            `;
+            
+            document.getElementById('loginPrompt').classList.remove('d-none');
+            document.getElementById('userInfo').classList.add('d-none');
+            
+            // भुगतान विकल्प रीसेट करें
+            document.querySelectorAll('input[name="paymentMethod"]').forEach(radio => {
+                radio.checked = false;
+            });
+            document.getElementById('payButton').disabled = true;
+        }
+        
+        // भुगतान विकल्प चुनना
+        function selectPayment(type) {
+            document.getElementById(type + 'Option').checked = true;
+            document.getElementById('payButton').disabled = false;
+            
+            // सभी भुगतान विकल्पों से selected क्लास हटाएं
+            document.querySelectorAll('.payment-option').forEach(option => {
+                option.classList.remove('selected');
+            });
+            
+            // चुने गए विकल्प को हाइलाइट करें
+            if (type === 'upi') {
+                document.querySelectorAll('.payment-option')[0].classList.add('selected');
+            } else {
+                document.querySelectorAll('.payment-option')[1].classList.add('selected');
+            }
+        }
+        
+        // भुगतान प्रक्रिया
+        function processPayment() {
+            if (!userData) {
+                alert('कृपया भुगतान करने से पहले लॉगिन करें');
+                return;
+            }
+            
+            const upiSelected = document.getElementById('upiOption').checked;
+            const cscWalletSelected = document.getElementById('cscWalletOption').checked;
+            
+            if (!upiSelected && !cscWalletSelected) {
+                alert('कृपया भुगतान का एक तरीका चुनें');
+                return;
+            }
+            
+            if (upiSelected) {
+                // UPI भुगतान प्रक्रिया (वास्तविक दुनिया में UPI API एकीकरण)
+                alert('UPI भुगतान प्रक्रिया शुरू की जा रही है...');
+                // यहां आप UPI पेमेंट गेटवे पर रीडायरेक्ट कर सकते हैं
+            } else if (cscWalletSelected) {
+                // CSC वॉलेट भुगतान प्रक्रिया
+                alert('CSC वॉलेट से भुगतान प्रक्रिया शुरू की जा रही है...');
+                // यहां आप CSC वॉलेट API को एकीकृत कर सकते हैं
+            }
+        }
+    </script>
+</body>
+</html>
